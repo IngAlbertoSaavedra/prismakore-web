@@ -35,7 +35,7 @@
 
           <div class="contact-mini-card">
             <span class="mini-label">Servicios</span>
-            <strong>Web + Automatización</strong>
+            <strong>Web + Automatización + Marketing</strong>
             <p>
               Sitios, demos, renovación, mantenimiento y procesos digitales según el proyecto.
             </p>

@@ -9,7 +9,7 @@
         <h1>PrismaKore Solutions</h1>
 
         <p>
-          Sitios web, demos y automatizaciones prácticas para negocios que quieren presentar mejor
+          Sitios web, marketing digital y automatizaciones prácticas para negocios que quieren presentar mejor
           lo que hacen y facilitar algunas tareas sin complicarse de más.
         </p>
 

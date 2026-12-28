@@ -25,8 +25,18 @@
 
       <nav class="pk-main-nav" aria-label="Navegación principal">
         <template v-for="item in navItems" :key="item.label">
+          <div v-if="item.id === 'servicios'" class="services-nav" @mouseenter="servicesOpen = true" @mouseleave="servicesOpen = false" @focusout="handleServicesFocusOut">
+            <button type="button" class="pk-nav-button" :class="{ active: isItemActive(item) || route.name === 'servicios' }" :aria-expanded="servicesOpen" aria-controls="services-mega" @click="servicesOpen = !servicesOpen">Servicios <span aria-hidden="true">⌄</span></button>
+            <div v-if="servicesOpen" id="services-mega" class="mega-menu">
+              <section v-for="category in categories" :key="category.slug" class="mega-column">
+                <RouterLink class="mega-heading" :to="`/servicios/${category.slug}`" @click="servicesOpen = false"><v-icon :icon="category.icon" size="22" /> {{ category.title }}</RouterLink>
+                <p>{{ category.summary }}</p>
+                <RouterLink v-for="service in category.services" :key="service.id" class="mega-link" :to="{ path: `/servicios/${category.slug}`, hash: `#${service.id}` }" @click="servicesOpen = false">{{ service.title }} <span aria-hidden="true">→</span></RouterLink>
+              </section>
+            </div>
+          </div>
           <button
-            v-if="item.action === 'contact'"
+            v-else-if="item.action === 'contact'"
             type="button"
             class="pk-nav-button"
             @click="openContactModal"
@@ -68,8 +78,14 @@
       >
         <nav class="pk-mobile-nav" aria-label="Navegación móvil">
           <template v-for="item in navItems" :key="`mobile-${item.label}`">
+            <div v-if="item.id === 'servicios'" class="mobile-services">
+              <button type="button" class="pk-mobile-link" :aria-expanded="mobileServicesOpen" aria-controls="mobile-services-list" @click="mobileServicesOpen = !mobileServicesOpen">Servicios <span aria-hidden="true">{{ mobileServicesOpen ? '−' : '+' }}</span></button>
+              <div v-if="mobileServicesOpen" id="mobile-services-list" class="mobile-services-list">
+                <div v-for="category in categories" :key="category.slug" class="mobile-category"><RouterLink :to="`/servicios/${category.slug}`" @click="closeMobileMenu">{{ category.title }}</RouterLink><RouterLink v-for="service in category.services" :key="service.id" :to="{ path: `/servicios/${category.slug}`, hash: `#${service.id}` }" @click="closeMobileMenu">{{ service.title }}</RouterLink></div>
+              </div>
+            </div>
             <button
-              v-if="item.action === 'contact'"
+              v-else-if="item.action === 'contact'"
               type="button"
               class="pk-mobile-link"
               @click="openContactModal"
@@ -100,11 +116,15 @@ import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import prismaMark from '@/assets/images/pk-transparente.png'
 import ContactModal from './ContactModal.vue'
+import { categories } from '../../data/categories'
 
 const route = useRoute()
 const activeSection = ref('inicio')
 const contactOpen = ref(false)
 const mobileOpen = ref(false)
+const servicesOpen = ref(false)
+const mobileServicesOpen = ref(false)
+const handleServicesFocusOut = (event) => { if (!event.currentTarget.contains(event.relatedTarget)) servicesOpen.value = false }
 
 const navItems = [
   { id: 'inicio', label: 'Inicio', to: { path: '/', hash: '#inicio' } },
@@ -119,6 +139,7 @@ const homeSectionItems = navItems.filter((item) => !item.routeName && !item.acti
 
 const closeMobileMenu = () => {
   mobileOpen.value = false
+  mobileServicesOpen.value = false
 }
 
 const openContactModal = () => {
@@ -182,6 +203,7 @@ const handleResize = () => {
 
 const handleKeydown = (event) => {
   if (event.key === 'Escape') {
+    servicesOpen.value = false
     closeMobileMenu()
   }
 }
@@ -189,6 +211,7 @@ const handleKeydown = (event) => {
 watch(
   () => route.fullPath,
   () => {
+    servicesOpen.value = false
     closeMobileMenu()
   }
 )
@@ -208,6 +231,8 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+.services-nav{position:static}.pk-nav-button.active{color:#a678ff;border-color:#7c4dff}.mega-menu{position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);width:min(1000px,calc(100vw - 42px));display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:28px;background:#10172f;border:1px solid #303858;border-radius:0 0 18px 18px;box-shadow:0 22px 50px #0005}.mega-column{min-width:0}.pk-main-nav .mega-heading{display:flex;align-items:center;gap:9px;color:#fff;font-size:15px;font-weight:800;padding:0;border:0}.mega-heading .v-icon{color:#8b72ff}.mega-column p{color:#aab8d2;line-height:1.5;font-size:12px;font-weight:400;margin:10px 0 12px}.pk-main-nav .mega-link{display:flex;justify-content:space-between;gap:8px;padding:9px 0;color:#d8e2f7;border:0;font-size:13px;font-weight:500}.pk-main-nav .mega-link:hover{color:#58c4ff}.mobile-services-list{padding:4px 10px 12px}.mobile-category{display:flex;flex-direction:column;gap:8px;padding:10px 8px}.mobile-category a{color:#c4cee3;text-decoration:none;font-size:13px}.mobile-category a:first-child{color:#73caff;font-size:14px;font-weight:800}.mobile-services>.pk-mobile-link{display:flex;justify-content:space-between}.pk-mobile-menu{max-height:calc(100vh - 72px);overflow-y:auto}
+
 .pk-header {
   position: fixed;
   top: 0;

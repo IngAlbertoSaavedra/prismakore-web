@@ -15,7 +15,7 @@
       </RouterLink>
 
       <p class="footer-description">
-        Sitios web, demos y automatización práctica para presentar mejor tu negocio,
+        Sitios web, marketing digital y automatización práctica para presentar mejor tu negocio,
         mostrar tus servicios y facilitar tareas concretas.
       </p>
     </div>

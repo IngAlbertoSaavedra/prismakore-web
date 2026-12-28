@@ -7,6 +7,11 @@ const routes = [
     component: () => import('../views/HomeView.vue')
   },
   {
+    path: '/servicios/:category',
+    name: 'servicios',
+    component: () => import('../views/ServiceCategoryView.vue')
+  },
+  {
     path: '/nosotros',
     name: 'nosotros',
     component: () => import('../views/NosotrosView.vue')

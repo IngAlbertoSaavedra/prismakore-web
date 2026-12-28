@@ -111,6 +111,9 @@
                   <option>Automatización</option>
                   <option>IA aplicada</option>
                   <option>Sitio web</option>
+                  <option>Configuración de redes y WhatsApp</option>
+                  <option>Gestión de redes</option>
+                  <option>Publicidad digital</option>
                   <option>Desarrollo de sistemas</option>
                   <option>Diagnóstico</option>
                   <option>Otro</option>
